@@ -69,14 +69,22 @@ jobs:
           ls out/data-*/index.html >/dev/null 2>&1 || { echo "::error::no scrape artifact - not deploying"; exit 1; }
       - name: Commit the merged history
         run: |
+          # start from the tip of main, not from the commit this run was triggered on: a re-run of an old run
+          # (or a run that raced another commit) must not try to push a stale tree
+          git fetch -q origin main
+          git reset -q --hard origin/main
           for p in cratere ascoli; do
-            [ -f out/data-$p/albo_2026.json ] && cp out/data-$p/albo_2026.json $p/albo_2026.json
+            f=out/data-$p/albo_2026.json
+            # never replace the stored history with a smaller file (it only ever grows)
+            if [ -f $f ] && [ "$(wc -c < $f)" -ge "$(wc -c < $p/albo_2026.json)" ]; then cp $f $p/albo_2026.json; fi
           done
           git config user.name "albo-bot"
           git config user.email "albo-bot@users.noreply.github.com"
           git add cratere/albo_2026.json ascoli/albo_2026.json
-          git diff --cached --quiet || git commit -m "data: albo update $(date -u +%F)"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "data: albo update $(date -u +%F)"
+            git push origin HEAD:main
+          fi
       - name: Assemble site
         run: |
           mkdir -p site
