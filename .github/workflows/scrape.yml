@@ -9,7 +9,7 @@ concurrency:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false
@@ -51,7 +51,7 @@ jobs:
   publish:
     needs: scrape
     if: ${{ !cancelled() && needs.scrape.result != 'skipped' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: write
@@ -64,6 +64,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: out }
         continue-on-error: true      # a project whose scrape job failed has no artifact: it keeps yesterday's data
+      - name: Stop if nothing was scraped
+        run: |
+          ls out/data-*/index.html >/dev/null 2>&1 || { echo "::error::no scrape artifact - not deploying"; exit 1; }
       - name: Commit the merged history
         run: |
           for p in cratere ascoli; do
