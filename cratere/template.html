@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albo pretorio – comuni del cratere sisma 2016</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2227;--mute:#5d6770;--line:#e2dfd8;--acc:#b4442b;--ok:#2f7d4f;--exp:#8a8f95}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 20px 12px;max-width:1200px;margin:auto}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--mute);margin:0}
+.bar{position:sticky;top:0;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--line);z-index:5}
+.bar-in{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+input[type=search]{flex:1;min-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-width:1200px;margin:10px auto 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip small{color:inherit;opacity:.65;margin-left:4px}
+#count{color:var(--mute);margin-left:auto;font-size:13px}
+main{max-width:1200px;margin:16px auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.comune{font-weight:700;color:var(--acc)}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.badge.open{color:var(--ok)}.badge.closed{color:var(--exp)}
+.tipo{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.ogg{margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ogg.full{-webkit-line-clamp:unset}
+.more{font-size:12px;color:var(--mute);cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:auto;border-top:1px solid var(--line);padding-top:8px;gap:8px;flex-wrap:wrap}
+a{color:var(--acc)}
+footer{max-width:1200px;margin:auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
+
+.hist{max-width:1200px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px 6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tile:hover{border-color:var(--mute)}
+.tile.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.tile .h{display:flex;justify-content:space-between;align-items:baseline}
+.tile .n{font-weight:700}.tile .t{color:var(--mute);font-size:12px}
+.tile svg{display:block;width:100%;height:54px;margin-top:4px}
+.tile rect{fill:var(--acc)}.tile rect.z{fill:#e8d9d3}
+.tile .ax{display:flex;justify-content:space-between;font-size:10px;color:var(--mute)}
+.hnote{max-width:1200px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Albo pretorio – comuni del cratere sisma 2016</h1>
+<p class="sub" id="sub"></p>
+</header>
+<div class="bar"><div class="bar-in">
+<input type="search" id="q" placeholder="Cerca nell'oggetto (es. macerie, ordinanza, ricostruzione)">
+<select id="stato"><option value="">Tutte</option><option value="open">In corso</option><option value="closed">Scadute</option></select>
+<select id="sort"><option value="new">Più recenti</option><option value="end">Scadenza vicina</option></select>
+<span id="count"></span></div>
+<div class="chips" id="chips"></div></div>
+<div class="hnote">Pubblicazioni per settimana (data di inizio pubblicazione), stessa scala per tutti i comuni, aggiornate da ricerca e filtro stato · clicca un comune per aggiungerlo alla selezione, clicca un comune selezionato per toglierlo · nessuno selezionato = tutti</div>
+<div class="hist" id="hist"></div>
+<main id="grid"></main>
+<footer>Fonte: albi pretori online dei comuni (piattaforma Halley). Dati raccolti da <code>scrape.py</code>; pagina statica, ricostruire con <code>build.py</code> per aggiornare. Copre i comuni del cratere (elenco ISTAT, 138) il cui albo è su Halley (web o cloud), tinnvision o Maggioli/HyperSIC; gli altri non sono ancora inclusi. Alcuni albi (es. Cantalice, Ortezzano, Teramo) mostrano solo le pubblicazioni recenti, quindi i loro istogrammi coprono poche settimane.</footer>
+<script>
+const DATA=/*DATA*/[]/*END*/;
+const META=/*META*/{}/*END*/;
+const d=s=>{const[a,b,c]=s.split("/");return new Date(+c,+b-1,+a)};
+const today=new Date();today.setHours(0,0,0,0);
+DATA.forEach(r=>{r._i=d(r.inizio);r._f=d(r.fine);r.open=r._f>=today});
+let sel=new Set();
+const $=id=>document.getElementById(id);
+document.getElementById("sub").textContent=`${DATA.length} pubblicazioni del 2026 · ${new Set(DATA.map(r=>r.comune)).size} comuni · dati aggiornati al ${META.generated}`;
+const comuni=[...new Set(DATA.map(r=>r.comune))].sort();
+function chips(){ const B=base(); $("chips").innerHTML=comuni.filter(c=>sel.has(c)||B.some(r=>r.comune===c)).map(c=>`<button class="chip ${sel.has(c)?'on':''}" data-c="${c}">${c}<small>${B.filter(r=>r.comune===c).length}</small></button>`).join("");}
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;toggle(b.dataset.c)};
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function base(){const q=$("q").value.toLowerCase(),st=$("stato").value;
+  return DATA.filter(r=>(!st||(st==="open")===r.open)&&(!q||r.oggetto.toLowerCase().includes(q)))}
+function render(){
+  hist();
+  let rows=base().filter(r=>!sel.size||sel.has(r.comune));
+  rows.sort($("sort").value==="end"?(a,b)=>(b.open-a.open)||a._f-b._f:(a,b)=>b._i-a._i||b.numero-a.numero);
+  $("count").textContent=rows.length+" risultati";
+  $("grid").innerHTML=rows.slice(0,300).map(r=>`<article class="card">
+   <div class="top"><span class="comune">${esc(r.comune)}</span><span class="badge ${r.open?'open':'closed'}">${r.open?'in corso':'scaduta'}</span></div>
+   <div class="tipo">${esc(r.tipo||'')}</div>
+   <p class="ogg">${esc(r.oggetto)}</p><button class="more">leggi tutto</button>
+   <div class="meta"><span>n. ${esc(r.numero)} · ${esc(r.inizio)} → ${esc(r.fine)}</span><a href="${r.url}" target="_blank" rel="noopener">dettaglio ↗</a></div></article>`).join("")||"<p>Nessun risultato.</p>";
+  document.querySelectorAll(".card").forEach(c=>{const p=c.querySelector(".ogg"),b=c.querySelector(".more");
+    if(p.scrollHeight<=p.clientHeight+1)b.remove();else b.onclick=()=>{p.classList.toggle("full");b.textContent=p.classList.contains("full")?"meno":"leggi tutto"}});
+}
+["q","stato","sort"].forEach(i=>$(i).addEventListener("input",()=>{chips();render()}));
+
+// weekly histogram per comune (Monday-based week index of start date), shared y-scale
+const wk=dt=>{const y0=new Date(2026,0,1);return Math.floor((dt-y0)/604800000)};
+const NW=Math.max(...DATA.map(r=>wk(r._i)))+1;
+function hist(){
+  const rows=base(),bins={},tots={};comuni.forEach(c=>{bins[c]=Array(NW).fill(0);tots[c]=0});
+  rows.forEach(r=>{const w=wk(r._i);if(w>=0&&w<NW){bins[r.comune][w]++;tots[r.comune]++}});
+  const YMAX=Math.max(1,...comuni.flatMap(c=>bins[c]));
+  $("hist").innerHTML=comuni.filter(c=>sel.size?sel.has(c):tots[c]>0).map(c=>{   // a selected comune shows only its own tile
+    const b=bins[c],tot=tots[c],w=100/NW;
+    const bars=b.map((v,i)=>{const h=v?Math.max(1.5,v/YMAX*50):1;return `<rect class="${v?'':'z'}" x="${(i*w).toFixed(2)}" y="${(52-h).toFixed(2)}" width="${(w*0.82).toFixed(2)}" height="${h.toFixed(2)}"><title>${c} · settimana dal ${new Date(2026,0,1+i*7).toLocaleDateString('it-IT')}: ${v}</title></rect>`}).join("");
+    return `<button class="tile ${sel.has(c)?'on':''}" data-c="${c}"><div class="h"><span class="n">${c}</span><span class="t">${tot} pubbl.</span></div>
+      <svg viewBox="0 0 100 54" preserveAspectRatio="none">${bars}</svg>
+      <div class="ax"><span>gen</span><span>picco ${Math.max(...b)}/sett.</span><span>dic</span></div></button>`}).join("");
+}
+// click adds a comune to the selection, click on a selected one removes it; empty selection = show all
+function toggle(c){sel.has(c)?sel.delete(c):sel.add(c);chips();render()}
+$("hist").onclick=e=>{const b=e.target.closest(".tile");if(b)toggle(b.dataset.c)};
+chips();render();
+</script>
+</body>
+</html>

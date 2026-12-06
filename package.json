@@ -1,0 +1,6 @@
+{
+  "name": "albo-pretorio",
+  "private": true,
+  "description": "Scrapes the albo pretorio of the sisma-2016 cratere and the province of Ascoli Piceno",
+  "dependencies": { "playwright": "1.60.0" }
+}

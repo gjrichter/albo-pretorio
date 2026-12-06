@@ -1,0 +1,1175 @@
+[
+{
+"procom": "054007",
+"nome": "Cascia",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.cascia.pg.it"
+},
+{
+"procom": "054010",
+"nome": "Cerreto di Spoleto",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.cerretodispoleto.pg.it"
+},
+{
+"procom": "054031",
+"nome": "Monteleone di Spoleto",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "054035",
+"nome": "Norcia",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "054042",
+"nome": "Poggiodomo",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.poggiodomo.pg.it"
+},
+{
+"procom": "054043",
+"nome": "Preci",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.preci.pg.it"
+},
+{
+"procom": "054045",
+"nome": "Sant'Anatolia di Narco",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "054047",
+"nome": "Scheggino",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "054048",
+"nome": "Sellano",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.sellano.pg.it"
+},
+{
+"procom": "054051",
+"nome": "Spoleto",
+"prov": "PG",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"hypersic_base": "https://online.comune.spoleto.pg.it/cmsspoleto"
+},
+{
+"procom": "054058",
+"nome": "Vallo di Nera",
+"prov": "PG",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "055005",
+"nome": "Arrone",
+"prov": "TR",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"egov_host": "arrone.halleyegov.it"
+},
+{
+"procom": "055012",
+"nome": "Ferentillo",
+"prov": "TR",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"urbi_url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME002.sto?DB_NAME=e055012&StwEvent=101&OpenTree=1"
+},
+{
+"procom": "055019",
+"nome": "Montefranco",
+"prov": "TR",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.montefranco.tr.it"
+},
+{
+"procom": "055027",
+"nome": "Polino",
+"prov": "TR",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.polino.tr.it"
+},
+{
+"procom": "042013",
+"nome": "Cerreto d'Esi",
+"prov": "AN",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "042017",
+"nome": "Fabriano",
+"prov": "AN",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "043001",
+"nome": "Acquacanina",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "043002",
+"nome": "Apiro",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043004",
+"nome": "Belforte del Chienti",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043005",
+"nome": "Bolognola",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"wp_table_url": "https://www.comune.bolognola.mc.it/albo-pretorio/"
+},
+{
+"procom": "043006",
+"nome": "Caldarola",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043007",
+"nome": "Camerino",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043008",
+"nome": "Camporotondo di Fiastrone",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "camporotondodifiastrone.halleyegov.it"
+},
+{
+"procom": "043009",
+"nome": "Castelraimondo",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043010",
+"nome": "Castelsantangelo sul Nera",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 8
+},
+{
+"procom": "043011",
+"nome": "Cessapalombo",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "043012",
+"nome": "Cingoli",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "cingoli.halleyegov.it"
+},
+{
+"procom": "043014",
+"nome": "Colmurano",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043015",
+"nome": "Corridonia",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "043016",
+"nome": "Esanatoglia",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "043017",
+"nome": "Fiastra",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043018",
+"nome": "Fiordimonte",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 0
+},
+{
+"procom": "043019",
+"nome": "Fiuminata",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043020",
+"nome": "Gagliole",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043021",
+"nome": "Gualdo",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043022",
+"nome": "Loro Piceno",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 20
+},
+{
+"procom": "043023",
+"nome": "Macerata",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"urbi_url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME002.sto?DB_NAME=n1200377&StwEvent=101&OpenTree=1"
+},
+{
+"procom": "043024",
+"nome": "Matelica",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.matelica.mc.it"
+},
+{
+"procom": "043025",
+"nome": "Mogliano",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043027",
+"nome": "Monte Cavallo",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"egov_host": "montecavallo.halleyegov.it"
+},
+{
+"procom": "043032",
+"nome": "Monte San Martino",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043034",
+"nome": "Muccia",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043035",
+"nome": "Penna San Giovanni",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043036",
+"nome": "Petriolo",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043037",
+"nome": "Pievebovigliana",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 0
+},
+{
+"procom": "043038",
+"nome": "Pieve Torina",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043039",
+"nome": "Pioraco",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"halley_grid_code": "043039"
+},
+{
+"procom": "043040",
+"nome": "Poggio San Vicino",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "043041",
+"nome": "Pollenza",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043045",
+"nome": "Ripe San Ginesio",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043046",
+"nome": "San Ginesio",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "sanginesio.halleyegov.it"
+},
+{
+"procom": "043047",
+"nome": "San Severino Marche",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 0
+},
+{
+"procom": "043048",
+"nome": "Sant'Angelo in Pontano",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043049",
+"nome": "Sarnano",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043050",
+"nome": "Sefro",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043051",
+"nome": "Serrapetrona",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043053",
+"nome": "Tolentino",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043054",
+"nome": "Treia",
+"prov": "MC",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "043056",
+"nome": "Ussita",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"egov_host": "ussita.halleyegov.it"
+},
+{
+"procom": "043057",
+"nome": "Visso",
+"prov": "MC",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044001",
+"nome": "Acquasanta Terme",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"egov_host": "www.comune.acquasantaterme.ap.it"
+},
+{
+"procom": "044005",
+"nome": "Appignano del Tronto",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044006",
+"nome": "Arquata del Tronto",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044007",
+"nome": "Ascoli Piceno",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"soluzionipa_base": "https://ascoli.soluzionipa.it"
+},
+{
+"procom": "044011",
+"nome": "Castel di Lama",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "044012",
+"nome": "Castignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044013",
+"nome": "Castorano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "044014",
+"nome": "Colli del Tronto",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "044015",
+"nome": "Comunanza",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.comunanza.ap.it",
+"egov_url": "https://www.comune.comunanza.ap.it/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=eg529&freeze=1&P="
+},
+{
+"procom": "044016",
+"nome": "Cossignano",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.cossignano.ap.it"
+},
+{
+"procom": "044020",
+"nome": "Folignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044021",
+"nome": "Force",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044027",
+"nome": "Maltignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044032",
+"nome": "Montalto delle Marche",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.montaltodellemarche.ap.it"
+},
+{
+"procom": "044034",
+"nome": "Montedinove",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 6
+},
+{
+"procom": "044038",
+"nome": "Montegallo",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "044044",
+"nome": "Montemonaco",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044054",
+"nome": "Offida",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044056",
+"nome": "Palmiano",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "044064",
+"nome": "Roccafluvione",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044065",
+"nome": "Rotella",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "044073",
+"nome": "Venarotta",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "109002",
+"nome": "Amandola",
+"prov": "FM",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"egov_host": "www.comune.amandola.fm.it"
+},
+{
+"procom": "109003",
+"nome": "Belmonte Piceno",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044008"
+},
+{
+"procom": "109005",
+"nome": "Falerone",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "109011",
+"nome": "Massa Fermana",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "109012",
+"nome": "Monsampietro Morico",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044030"
+},
+{
+"procom": "109013",
+"nome": "Montappone",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "109014",
+"nome": "Montefalcone Appennino",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044035"
+},
+{
+"procom": "109015",
+"nome": "Montefortino",
+"prov": "FM",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044037"
+},
+{
+"procom": "109017",
+"nome": "Montegiorgio",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "109019",
+"nome": "Monteleone di Fermo",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"egov_host": "www.comune.monteleonedifermo.fm.it"
+},
+{
+"procom": "109020",
+"nome": "Montelparo",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044043"
+},
+{
+"procom": "109021",
+"nome": "Monte Rinaldo",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044046"
+},
+{
+"procom": "109026",
+"nome": "Monte Vidon Corrado",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044051"
+},
+{
+"procom": "109029",
+"nome": "Ortezzano",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"hypersic_base": "https://servizionline.hspromilaprod.hypersicapp.net/cmsortezzano"
+},
+{
+"procom": "109036",
+"nome": "Santa Vittoria in Matenano",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"egov_host": "santavittoriainmatenano.halleyegov.it"
+},
+{
+"procom": "109038",
+"nome": "Servigliano",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": -1,
+"halley_code": "044069"
+},
+{
+"procom": "109039",
+"nome": "Smerillo",
+"prov": "FM",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.smerillo.fm.it",
+"egov_url": "https://www.comune.smerillo.fm.it/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=eg518&freeze=1&P="
+},
+{
+"procom": "057001",
+"nome": "Accumoli",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "057002",
+"nome": "Amatrice",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "057003",
+"nome": "Antrodoco",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "057006",
+"nome": "Borbona",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "057008",
+"nome": "Borgo Velino",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.borgovelino.ri.it"
+},
+{
+"procom": "057015",
+"nome": "Castel Sant'Angelo",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "057017",
+"nome": "Cittareale",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 0
+},
+{
+"procom": "057033",
+"nome": "Leonessa",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "00111040572"
+},
+{
+"procom": "057037",
+"nome": "Micigliano",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "057057",
+"nome": "Posta",
+"prov": "RI",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "057009",
+"nome": "Cantalice",
+"prov": "RI",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"hypersic_base": "https://servizionline.hspromilaprod.hypersicapp.net/cmscantalice"
+},
+{
+"procom": "057016",
+"nome": "Cittaducale",
+"prov": "RI",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "057051",
+"nome": "Poggio Bustone",
+"prov": "RI",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "057059",
+"nome": "Rieti",
+"prov": "RI",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1
+},
+{
+"procom": "057060",
+"nome": "Rivodutri",
+"prov": "RI",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "066008",
+"nome": "Barete",
+"prov": "AQ",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "00148360662"
+},
+{
+"procom": "066013",
+"nome": "Cagnano Amiterno",
+"prov": "AQ",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "80003670660"
+},
+{
+"procom": "066016",
+"nome": "Campotosto",
+"prov": "AQ",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "066021",
+"nome": "Capitignano",
+"prov": "AQ",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "066056",
+"nome": "Montereale",
+"prov": "AQ",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.montereale.it"
+},
+{
+"procom": "066072",
+"nome": "Pizzoli",
+"prov": "AQ",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.pizzoli.aq.it"
+},
+{
+"procom": "067008",
+"nome": "Campli",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "80005970670"
+},
+{
+"procom": "067010",
+"nome": "Castel Castagna",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 4
+},
+{
+"procom": "067012",
+"nome": "Castelli",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.castelli.te.it"
+},
+{
+"procom": "067017",
+"nome": "Civitella del Tronto",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 4
+},
+{
+"procom": "067018",
+"nome": "Colledara",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.colledara.te.it",
+"egov_url": "https://www.comune.colledara.te.it/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=eg519&freeze=1&P="
+},
+{
+"procom": "067022",
+"nome": "Cortino",
+"prov": "TE",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.cortino.te.it"
+},
+{
+"procom": "067023",
+"nome": "Crognaleto",
+"prov": "TE",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 15
+},
+{
+"procom": "067024",
+"nome": "Fano Adriano",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 10
+},
+{
+"procom": "067026",
+"nome": "Isola del Gran Sasso",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "80003790674"
+},
+{
+"procom": "067028",
+"nome": "Montorio al Vomano",
+"prov": "TE",
+"cratere": "Vecchio cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "00580460673"
+},
+{
+"procom": "067034",
+"nome": "Pietracamela",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "servizi.comune.pietracamela.te.it"
+},
+{
+"procom": "067036",
+"nome": "Rocca Santa Maria",
+"prov": "TE",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 26
+},
+{
+"procom": "067041",
+"nome": "Teramo",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"tinnvision_ente": "00174750679"
+},
+{
+"procom": "067043",
+"nome": "Torricella Sicura",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": 0,
+"egov_host": "www.comune.torricellasicura.te.it"
+},
+{
+"procom": "067045",
+"nome": "Tossicia",
+"prov": "TE",
+"cratere": "Nuovo cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "067046",
+"nome": "Valle Castellana",
+"prov": "TE",
+"cratere": "Vecchio cratere",
+"halley": true,
+"n": 7
+},
+{
+"procom": "068019",
+"nome": "Farindola",
+"prov": "PE",
+"cratere": "Nuovo cratere",
+"halley": false,
+"n": -1,
+"egov_host": "farindola.halleyegov.it"
+},
+{
+"procom": "043052",
+"nome": "Serravalle di Chienti",
+"prov": "MC",
+"cratere": "Nuovo cratere"
+},
+{
+"procom": "043055",
+"nome": "Urbisaglia",
+"prov": "MC",
+"cratere": "Nuovo cratere"
+}
+]

@@ -1,0 +1,242 @@
+[
+{
+"procom": "044001",
+"nome": "Acquasanta Terme",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"egov_host": "www.comune.acquasantaterme.ap.it"
+},
+{
+"procom": "044002",
+"nome": "Acquaviva Picena",
+"prov": "AP",
+"cratere": "fuori cratere",
+"egov_host": "acquavivapicena.halleyegov.it",
+"halley": false
+},
+{
+"procom": "044005",
+"nome": "Appignano del Tronto",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044006",
+"nome": "Arquata del Tronto",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044007",
+"nome": "Ascoli Piceno",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": false,
+"soluzionipa_base": "https://ascoli.soluzionipa.it"
+},
+{
+"procom": "044010",
+"nome": "Carassai",
+"prov": "AP",
+"cratere": "fuori cratere",
+"hypersic_base": "https://servizionline.hspromilaprod.hypersicapp.net/cmscarassai",
+"halley": false
+},
+{
+"procom": "044011",
+"nome": "Castel di Lama",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044012",
+"nome": "Castignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044013",
+"nome": "Castorano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044014",
+"nome": "Colli del Tronto",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044015",
+"nome": "Comunanza",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"egov_host": "www.comune.comunanza.ap.it",
+"egov_url": "https://www.comune.comunanza.ap.it/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=eg529&freeze=1&P="
+},
+{
+"procom": "044016",
+"nome": "Cossignano",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"egov_host": "www.comune.cossignano.ap.it"
+},
+{
+"procom": "044017",
+"nome": "Cupra Marittima",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044020",
+"nome": "Folignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044021",
+"nome": "Force",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044023",
+"nome": "Grottammare",
+"prov": "AP",
+"cratere": "fuori cratere",
+"urbi_url": "https://servizionline.comune.grottammare.ap.it/urbi/progs/urp/ur1ME002.sto?DB_NAME=n200286&StwEvent=101&OpenTree=1",
+"halley": false
+},
+{
+"procom": "044027",
+"nome": "Maltignano",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044029",
+"nome": "Massignano",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044031",
+"nome": "Monsampolo del Tronto",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044032",
+"nome": "Montalto delle Marche",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": false,
+"egov_host": "www.comune.montaltodellemarche.ap.it"
+},
+{
+"procom": "044034",
+"nome": "Montedinove",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044036",
+"nome": "Montefiore dell'Aso",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044038",
+"nome": "Montegallo",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044044",
+"nome": "Montemonaco",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044045",
+"nome": "Monteprandone",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044054",
+"nome": "Offida",
+"prov": "AP",
+"cratere": "Nuovo cratere",
+"halley": true
+},
+{
+"procom": "044056",
+"nome": "Palmiano",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044063",
+"nome": "Ripatransone",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044064",
+"nome": "Roccafluvione",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044065",
+"nome": "Rotella",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+},
+{
+"procom": "044066",
+"nome": "San Benedetto del Tronto",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": false
+},
+{
+"procom": "044071",
+"nome": "Spinetoli",
+"prov": "AP",
+"cratere": "fuori cratere",
+"halley": true
+},
+{
+"procom": "044073",
+"nome": "Venarotta",
+"prov": "AP",
+"cratere": "Vecchio cratere",
+"halley": true
+}
+]

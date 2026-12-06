@@ -1,0 +1,88 @@
+name: scrape-albo
+on:
+  schedule:
+    - cron: "17 4 * * *"        # daily, ~06:17 Italian time
+  workflow_dispatch:
+concurrency:
+  group: scrape-albo
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [cratere, ascoli]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install Playwright
+        working-directory: .
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Headless scrapers (Halley cloud, Urbi)
+        run: |
+          # a failure here only costs this run's rows for those comuni: scrape.py keeps the stored history
+          node scrape_egov.js || echo "::warning::scrape_egov.js failed"
+          node scrape_urbi.js || echo "::warning::scrape_urbi.js failed"
+      - name: Plain-HTTP scrapers + merge by id
+        run: python3 scrape.py | tee scrape.log
+      - name: Report comuni that failed today
+        run: grep -E "^(FAILED|0 rows)" scrape.log | sed 's/^/::warning::/' || true
+      - name: Build page
+        run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ matrix.project }}
+          path: |
+            ${{ matrix.project }}/albo_2026.json
+            ${{ matrix.project }}/index.html
+          if-no-files-found: error
+
+  publish:
+    needs: scrape
+    if: ${{ !cancelled() && needs.scrape.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+        continue-on-error: true      # a project whose scrape job failed has no artifact: it keeps yesterday's data
+      - name: Commit the merged history
+        run: |
+          for p in cratere ascoli; do
+            [ -f out/data-$p/albo_2026.json ] && cp out/data-$p/albo_2026.json $p/albo_2026.json
+          done
+          git config user.name "albo-bot"
+          git config user.email "albo-bot@users.noreply.github.com"
+          git add cratere/albo_2026.json ascoli/albo_2026.json
+          git diff --cached --quiet || git commit -m "data: albo update $(date -u +%F)"
+          git push
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          for p in cratere ascoli; do
+            if [ -f out/data-$p/index.html ]; then mkdir -p site/$p && cp out/data-$p/index.html site/$p/index.html; fi
+          done
+          printf '<!doctype html><meta charset="utf-8"><title>Albo pretorio</title><h1>Albo pretorio</h1><ul><li><a href="cratere/">Cratere sisma 2016</a></li><li><a href="ascoli/">Provincia di Ascoli Piceno</a></li></ul>' > site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
