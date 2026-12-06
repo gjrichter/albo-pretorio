@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 1            # one project at a time: two parallel jobs get connection resets from halleyweb.com
       matrix:
         project: [cratere, ascoli]
     defaults:
@@ -35,6 +36,9 @@ jobs:
           node scrape_egov.js || echo "::warning::scrape_egov.js failed"
           node scrape_urbi.js || echo "::warning::scrape_urbi.js failed"
       - name: Plain-HTTP scrapers + merge by id
+        env:
+          ALBO_DELAY: "0.5"
+          ALBO_WORKERS: "2"
         run: python3 scrape.py | tee scrape.log
       - name: Report comuni that failed today
         run: grep -E "^(FAILED|0 rows)" scrape.log | sed 's/^/::warning::/' || true

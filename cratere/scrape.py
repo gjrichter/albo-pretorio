@@ -1,8 +1,11 @@
-import re, json, sys, html, urllib.request, urllib.parse
+import re, json, sys, html, os, time, urllib.request, urllib.parse
 UA={"User-Agent":"Mozilla/5.0"}
 COMUNI={"Accumoli":"057001","Amatrice":"057002","Camerino":"043007","Castelsantangelo sul Nera":"043010",
         "Visso":"043057","Arquata del Tronto":"044006","Norcia":"054035"}
+DELAY=float(os.environ.get("ALBO_DELAY","0"))      # seconds before every request of a worker; the workflow sets it (halleyweb.com resets
+WORKERS=int(os.environ.get("ALBO_WORKERS","4"))    # connections when it is hit too hard from the runner's IP). Local runs keep 0 / 4.
 def get(url):
+    if DELAY: time.sleep(DELAY)
     return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=40).read().decode("latin1")
 def clean(s): return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s))).strip()
 def parse(h,code):
@@ -123,12 +126,11 @@ def scrape_wp_table(url, year=2026):
 if __name__=="__main__":
     import concurrent.futures as cf
     cs=json.load(open("comuni.json"))
-    def run(c, attempts=3):
-        import time
+    def run(c, attempts=4):
         for k in range(attempts):                      # transient errors (502, SSL timeouts) are common: retry before giving up
             r=run_once(c)
             if r[2] is None: return r
-            time.sleep(3*(k+1))
+            time.sleep((15 if DELAY else 3)*(k+1))   # longer back-off when throttled: a reset usually means 'slow down'
         return r
     def run_once(c):
         try:
@@ -145,7 +147,7 @@ if __name__=="__main__":
     allrows=[];report=[]
     # only comuni whose albo is on Halley (platform found by the probe); others need other parsers
     todo=[c for c in cs if c.get("halley") or c.get("tinnvision_ente") or c.get("hypersic_base") or c.get("soluzionipa_base") or c.get("halley_grid_code") or c.get("wp_table_url") or "halley" not in c]  # urbi/egov comuni come from the headless scripts]
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(WORKERS) as ex:
         for c,rows,err in ex.map(run,todo):
             allrows+=rows; report.append((c["nome"],len(rows),err or ""))
     import os  # rows from Halley-cloud comuni are scraped by scrape_egov.js (headless browser); merge them in if present
