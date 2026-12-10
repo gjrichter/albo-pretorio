@@ -3,6 +3,7 @@ UA={"User-Agent":"Mozilla/5.0"}
 COMUNI={"Accumoli":"057001","Amatrice":"057002","Camerino":"043007","Castelsantangelo sul Nera":"043010",
         "Visso":"043057","Arquata del Tronto":"044006","Norcia":"054035"}
 DELAY=float(os.environ.get("ALBO_DELAY","0"))      # seconds before every request of a worker; the workflow sets it (halleyweb.com resets
+OUT=os.environ.get("ALBO_DATA","albo_2026.json")      # merged history (the workflow points it at ../../data/<project>.json)
 WORKERS=int(os.environ.get("ALBO_WORKERS","4"))    # connections when it is hit too hard from the runner's IP). Local runs keep 0 / 4.
 def get(url):
     if DELAY: time.sleep(DELAY)
@@ -166,7 +167,7 @@ if __name__=="__main__":
     # `--fresh` skips the merge and rebuilds the file from this run alone.
     import sys
     key=lambda r:(r["procom"],r["id"])
-    prev=json.load(open("albo_2026.json",encoding="utf-8")) if "--fresh" not in sys.argv and os.path.exists("albo_2026.json") else []
+    prev=json.load(open(OUT,encoding="utf-8")) if "--fresh" not in sys.argv and os.path.exists(OUT) else []
     merged={key(r):r for r in prev}
     added=updated=0
     for r in allrows:
@@ -175,9 +176,13 @@ if __name__=="__main__":
         elif merged[k]!=r: updated+=1
         merged[k]=r                                    # the fresh copy wins; dict keeps the old position
     out=list(merged.values())
-    tmp="albo_2026.json.tmp"                           # write-then-rename: an interrupted run can't leave a half file
+    tmp=OUT+".tmp"                           # write-then-rename: an interrupted run can't leave a half file
     json.dump(out,open(tmp,"w",encoding="utf-8"),ensure_ascii=False,indent=1)
-    os.replace(tmp,"albo_2026.json")
+    os.replace(tmp,OUT)
+    import datetime        # small meta file next to the data: the page shows "updated on …" from it
+    meta={"generated":datetime.date.today().strftime("%d/%m/%Y"),"rows":len(out),"comuni":len({r["comune"] for r in out}),
+          "failed":[n for n,k,e in report if e or k==0]}
+    json.dump(meta,open(OUT[:-5]+".meta.json","w",encoding="utf-8"),ensure_ascii=False)
     print(len(out),"rows total:",added,"new,",updated,"updated,",len(out)-len({key(r) for r in allrows}),"kept from earlier runs;",
           len({r["comune"] for r in out}),"comuni")
     oldn={}

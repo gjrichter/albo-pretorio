@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albo pretorio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1 id="title">Albo pretorio</h1>
+<nav class="sets" id="sets"></nav>
+<p class="sub" id="sub"></p>
+</header>
+<div class="bar"><div class="bar-in">
+<input type="search" id="q" placeholder="Cerca nell'oggetto (es. macerie, ordinanza, ricostruzione)">
+<select id="stato"><option value="">Tutte</option><option value="open">In corso</option><option value="closed">Scadute</option></select>
+<select id="sort"><option value="new">Più recenti</option><option value="end">Scadenza vicina</option></select>
+<span id="count"></span></div>
+</div>
+<div class="hnote">Pubblicazioni per settimana (data di inizio pubblicazione), stessa scala per tutti i comuni, aggiornate da ricerca e filtro stato · clicca un comune per aggiungerlo alla selezione, clicca un comune selezionato per toglierlo · nessuno selezionato = tutti</div>
+<div class="hist" id="hist"></div>
+<main id="grid"></main>
+<footer id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>

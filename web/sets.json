@@ -1,0 +1,12 @@
+{
+ "cratere": {
+  "short": "Cratere sisma 2016",
+  "title": "Albo pretorio – comuni del cratere sisma 2016",
+  "footer": "Fonte: albi pretori online dei comuni (piattaforma Halley). Dati raccolti ogni giorno da una GitHub Action (<code>scrape/</code> nel repository). Copre i comuni del cratere (elenco ISTAT, 138) il cui albo è su Halley (web o cloud), tinnvision o Maggioli/HyperSIC; gli altri non sono ancora inclusi. Alcuni albi (es. Cantalice, Ortezzano, Teramo) mostrano solo le pubblicazioni recenti, quindi i loro istogrammi coprono poche settimane."
+ },
+ "ascoli": {
+  "short": "Provincia di Ascoli Piceno",
+  "title": "Albo pretorio – provincia di Ascoli Piceno",
+  "footer": "Fonte: albi pretori online dei comuni della provincia di Ascoli Piceno (33 comuni). Piattaforme diverse (Halley, Urbi, HyperSIC, soluzionipa, tinnvision): alcuni albi mostrano solo le pubblicazioni recenti, quindi i loro istogrammi coprono poche settimane. Dati raccolti ogni giorno da una GitHub Action (<code>scrape/</code> nel repository)."
+ }
+}

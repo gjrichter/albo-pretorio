@@ -1,4 +1,6 @@
 name: scrape-albo
+# Data only: scrape -> merge into data/<project>.json -> commit. The page is deployed by deploy.yml,
+# which runs after this workflow finishes (and on its own whenever web/ changes).
 on:
   schedule:
     - cron: "17 4 * * *"        # daily, ~06:17 Italian time
@@ -9,7 +11,7 @@ concurrency:
 
 jobs:
   scrape:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04       # ubuntu-latest moved to 26.04, which Playwright 1.60 does not support
     timeout-minutes: 180
     strategy:
       fail-fast: false
@@ -18,7 +20,9 @@ jobs:
         project: [cratere, ascoli]
     defaults:
       run:
-        working-directory: ${{ matrix.project }}
+        working-directory: scrape/${{ matrix.project }}
+    env:
+      ALBO_DATA: ../../data/${{ matrix.project }}.json     # merged history, read and written by scrape.py
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,14 +46,12 @@ jobs:
         run: python3 scrape.py | tee scrape.log
       - name: Report comuni that failed today
         run: grep -E "^(FAILED|0 rows)" scrape.log | sed 's/^/::warning::/' || true
-      - name: Build page
-        run: python3 build.py
       - uses: actions/upload-artifact@v4
         with:
           name: data-${{ matrix.project }}
           path: |
-            ${{ matrix.project }}/albo_2026.json
-            ${{ matrix.project }}/index.html
+            data/${{ matrix.project }}.json
+            data/${{ matrix.project }}.meta.json
           if-no-files-found: error
 
   publish:
@@ -58,11 +60,6 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -70,7 +67,7 @@ jobs:
         continue-on-error: true      # a project whose scrape job failed has no artifact: it keeps yesterday's data
       - name: Stop if nothing was scraped
         run: |
-          ls out/data-*/index.html >/dev/null 2>&1 || { echo "::error::no scrape artifact - not deploying"; exit 1; }
+          ls out/data-*/*.json >/dev/null 2>&1 || { echo "::error::no scrape artifact - nothing to commit"; exit 1; }
       - name: Commit the merged history
         run: |
           # start from the tip of main, not from the commit this run was triggered on: a re-run of an old run
@@ -78,26 +75,17 @@ jobs:
           git fetch -q origin main
           git reset -q --hard origin/main
           for p in cratere ascoli; do
-            f=out/data-$p/albo_2026.json
+            f=out/data-$p/$p.json
             # never replace the stored history with a smaller file (it only ever grows)
-            if [ -f $f ] && [ "$(wc -c < $f)" -ge "$(wc -c < $p/albo_2026.json)" ]; then cp $f $p/albo_2026.json; fi
+            if [ -f $f ] && [ "$(wc -c < $f)" -ge "$(wc -c < data/$p.json)" ]; then
+              cp $f data/$p.json
+              cp out/data-$p/$p.meta.json data/$p.meta.json
+            fi
           done
           git config user.name "albo-bot"
           git config user.email "albo-bot@users.noreply.github.com"
-          git add cratere/albo_2026.json ascoli/albo_2026.json
+          git add data
           if ! git diff --cached --quiet; then
             git commit -m "data: albo update $(date -u +%F)"
             git push origin HEAD:main
           fi
-      - name: Assemble site
-        run: |
-          mkdir -p site
-          for p in cratere ascoli; do
-            if [ -f out/data-$p/index.html ]; then mkdir -p site/$p && cp out/data-$p/index.html site/$p/index.html; fi
-          done
-          printf '<!doctype html><meta charset="utf-8"><title>Albo pretorio</title><h1>Albo pretorio</h1><ul><li><a href="cratere/">Cratere sisma 2016</a></li><li><a href="ascoli/">Provincia di Ascoli Piceno</a></li></ul>' > site/index.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
-      - id: deploy
-        uses: actions/deploy-pages@v4
