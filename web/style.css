@@ -36,3 +36,13 @@ footer{max-width:1200px;margin:auto;padding:0 20px 40px;color:var(--mute);font-s
 nav.sets{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}
 nav.sets a{padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px}
 nav.sets a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills{max-width:1200px;margin:10px auto 0;padding:0 20px}
+.pills summary{cursor:pointer;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.pills summary::-webkit-details-marker{display:none}
+.pills summary::before{content:"\25B8";display:inline-block;transition:transform .12s}
+.pills[open] summary::before{transform:rotate(90deg)}
+.pills summary small{color:var(--mute);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip small{color:inherit;opacity:.65;margin-left:4px}

@@ -31,7 +31,7 @@
   function base(){const q=$("q").value.toLowerCase(),st=$("stato").value;
     return DATA.filter(r=>(!st||(st==="open")===r.open)&&(!q||r.oggetto.toLowerCase().includes(q)))}
   function render(){
-    hist();
+    chips();hist();
     let rows=base().filter(r=>!sel.size||sel.has(r.comune));
     rows.sort($("sort").value==="end"?(a,b)=>(b.open-a.open)||a._f-b._f:(a,b)=>b._i-a._i||b.numero-a.numero);
     $("count").textContent=rows.length+" risultati";
@@ -59,6 +59,12 @@
         <svg viewBox="0 0 100 54" preserveAspectRatio="none">${bars}</svg>
         <div class="ax"><span>gen</span><span>picco ${Math.max(...b)}/sett.</span><span>dic</span></div></button>`}).join("");
   }
+  // comune pills inside a collapsible <details>: they list the comuni that still match the search / status filter with
+  // their counts; the summary keeps the selection visible while collapsed
+  function chips(){const B=base();
+    $("chips").innerHTML=comuni.filter(c=>sel.has(c)||B.some(r=>r.comune===c)).map(c=>`<button class="chip ${sel.has(c)?'on':''}" data-c="${esc(c)}">${esc(c)}<small>${B.filter(r=>r.comune===c).length}</small></button>`).join("");
+    $("pillsum").textContent=sel.size?`${sel.size} ${sel.size===1?"selezionato":"selezionati"}`:"nessuno selezionato = tutti"}
+  $("chips").onclick=e=>{const b=e.target.closest(".chip");if(b)toggle(b.dataset.c)};
   // click adds a comune to the selection, click on a selected one removes it; empty selection = show all
   function toggle(c){sel.has(c)?sel.delete(c):sel.add(c);render()}
   $("hist").onclick=e=>{const b=e.target.closest(".tile");if(b)toggle(b.dataset.c)};
